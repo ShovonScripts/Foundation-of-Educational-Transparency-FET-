@@ -66,6 +66,7 @@ class PartnerController extends AdminController
                 'status' => 'active',
                 'sort_order' => 0,
             ], $request->validated());
+            $data = $this->resolveImageFields($request, $data, ['logo']);
 
             Partner::create($data);
 
@@ -93,10 +94,7 @@ class PartnerController extends AdminController
     {
         try {
             $data = $request->validated();
-
-            if ($request->boolean('remove_logo') && $partner->logo) {
-                $data['logo'] = null;
-            }
+            $data = $this->resolveImageFields($request, $data, ['logo'], $partner);
 
             $partner->update(collect($data)->except(['remove_logo'])->toArray());
 

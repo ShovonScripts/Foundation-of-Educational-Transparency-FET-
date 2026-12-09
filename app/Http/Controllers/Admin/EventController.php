@@ -82,6 +82,7 @@ class EventController extends AdminController
     {
         try {
             $data = $request->validated();
+            $data = $this->resolveImageFields($request, $data, ['thumbnail', 'og_image']);
             $data['author_id'] = Auth::id();
             $data['view_count'] = 0;
 
@@ -120,14 +121,7 @@ class EventController extends AdminController
     {
         try {
             $data = $request->validated();
-
-            if ($request->boolean('remove_thumbnail') && $event->thumbnail) {
-                $data['thumbnail'] = null;
-            }
-
-            if ($request->boolean('remove_og_image') && $event->og_image) {
-                $data['og_image'] = null;
-            }
+            $data = $this->resolveImageFields($request, $data, ['thumbnail', 'og_image'], $event);
 
             $event->update(collect($data)->except(['gallery_images', 'gallery_captions', 'remove_thumbnail', 'remove_og_image'])->toArray());
 

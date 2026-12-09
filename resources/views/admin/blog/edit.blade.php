@@ -33,7 +33,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.blog.update', $blog) }}" novalidate @submit="beforeSubmit">
+ <form method="POST" action="{{ route('admin.blog.update', $blog) }}" enctype="multipart/form-data" novalidate @submit="beforeSubmit">
  @csrf
  @method('PUT')
 

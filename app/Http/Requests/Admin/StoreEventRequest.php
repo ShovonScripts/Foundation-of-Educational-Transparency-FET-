@@ -6,6 +6,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreEventRequest extends FormRequest
 {
@@ -21,7 +22,7 @@ class StoreEventRequest extends FormRequest
             'slug' => 'nullable|string|max:255|unique:events,slug',
             'short_description' => 'nullable|string|max:500',
             'description' => 'nullable|string',
-            'thumbnail' => 'nullable|string|max:255',
+            'thumbnail' => ['nullable', Rule::when($this->hasFile('thumbnail'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'venue' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:255',
             'start_date' => 'required|date',
@@ -32,7 +33,7 @@ class StoreEventRequest extends FormRequest
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'meta_keywords' => 'nullable|string|max:500',
-            'og_image' => 'nullable|string|max:255',
+            'og_image' => ['nullable', Rule::when($this->hasFile('og_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'canonical_url' => 'nullable|url|max:255',
             'gallery_images' => 'nullable|array',
             'gallery_images.*' => 'string|max:255',

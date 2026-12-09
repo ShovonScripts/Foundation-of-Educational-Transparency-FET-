@@ -30,7 +30,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.books.store') }}" @submit="saving = true">
+ <form method="POST" action="{{ route('admin.books.store') }}" enctype="multipart/form-data" @submit="saving = true">
  @csrf
  <div class="grid gap-8 lg:grid-cols-12">
 

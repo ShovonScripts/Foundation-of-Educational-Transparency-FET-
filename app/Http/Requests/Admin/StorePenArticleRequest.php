@@ -6,6 +6,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\PenArticle;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorePenArticleRequest extends FormRequest
 {
@@ -21,7 +22,7 @@ class StorePenArticleRequest extends FormRequest
             'slug' => 'nullable|string|max:255|unique:pen_articles,slug',
             'excerpt' => 'nullable|string|max:500',
             'content' => 'nullable|string',
-            'featured_image' => 'nullable|string|max:255',
+            'featured_image' => ['nullable', Rule::when($this->hasFile('featured_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'pen_category_id' => 'nullable|integer|exists:pen_categories,id',
             'status' => 'required|in:draft,published,archived',
             'featured' => 'boolean',
@@ -29,7 +30,7 @@ class StorePenArticleRequest extends FormRequest
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'meta_keywords' => 'nullable|string|max:500',
-            'og_image' => 'nullable|string|max:255',
+            'og_image' => ['nullable', Rule::when($this->hasFile('og_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'canonical_url' => 'nullable|url|max:255',
         ];
     }

@@ -66,7 +66,7 @@
 
  {{-- Tab: Upload File --}}
  <div x-show="activeTab === 'upload' && !preview" x-cloak class="space-y-2">
- <input type="file" name="{{ $fieldName }}" accept="image/jpeg,image/png,image/jpg,image/webp,image/gif"
+ <input type="file" name="{{ $fieldName }}" x-ref="fileInput" @change="handleFileSelect($event)" accept="image/jpeg,image/png,image/jpg,image/webp,image/gif"
  class="block w-full text-base text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-fet/10 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-fet hover:file:bg-fet/20">
  <p class="text-xs text-gray-400">Upload an image from your computer. Supported: JPG, PNG, WebP, GIF.</p>
  </div>
@@ -89,7 +89,7 @@
  </div>
 
  {{-- Hidden input for the path/URL --}}
- <input type="hidden" name="{{ $fieldName }}" :value="value">
+ <input type="hidden" name="{{ $fieldName }}" :value="value" :disabled="hasLocalFile">
 
  @if ($removeField)
  <input type="hidden" name="{{ $removeField }}" :value="removeRequested ? '1' : '0'">
@@ -98,12 +98,16 @@
 
 @pushOnce('scripts')
 <script nonce="{{ $cspNonce }}">
-document.addEventListener('alpine:init', () => {
- Alpine.data('imageUpload', (config) => ({
+(() => {
+ const registerImageUpload = () => {
+ if (!window.Alpine || window.__fetImageUploadRegistered) return;
+ window.__fetImageUploadRegistered = true;
+ window.Alpine.data('imageUpload', (config) => ({
  fieldName: config.fieldName,
  value: config.currentPath || '',
  preview: config.currentImage || null,
  removeRequested: false,
+ hasLocalFile: false,
  activeTab: 'upload',
  sourceLabel: '',
 
@@ -119,20 +123,38 @@ document.addEventListener('alpine:init', () => {
  this.activeTab = tab;
  },
 
+ handleFileSelect(event) {
+ const file = event.target.files?.[0];
+ if (!file) return;
+ this.hasLocalFile = true;
+ this.removeRequested = false;
+ this.value = '';
+ this.preview = URL.createObjectURL(file);
+ this.sourceLabel = file.name;
+ },
+
  applyLink() {
  if (!this.linkUrl) return;
+ if (this.$refs.fileInput) this.$refs.fileInput.value = '';
+ this.hasLocalFile = false;
+ this.removeRequested = false;
  this.value = this.linkUrl;
  this.preview = this.linkUrl;
  this.sourceLabel = 'External Link';
  },
 
  removeImage() {
+ if (this.$refs.fileInput) this.$refs.fileInput.value = '';
+ this.hasLocalFile = false;
  this.value = '';
  this.preview = null;
  this.removeRequested = true;
  this.sourceLabel = '';
  },
  }));
-});
+ };
+ if (window.Alpine) registerImageUpload();
+ document.addEventListener('alpine:init', registerImageUpload);
+})();
 </script>
 @endPushOnce

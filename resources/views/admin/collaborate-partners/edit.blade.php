@@ -30,7 +30,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.collaborate-partners.update', $partner) }}">
+ <form method="POST" action="{{ route('admin.collaborate-partners.update', $partner) }}" enctype="multipart/form-data">
  @csrf
  @method('PUT')
 

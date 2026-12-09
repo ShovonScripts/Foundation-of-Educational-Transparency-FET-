@@ -33,7 +33,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.blog.store') }}" novalidate @submit="beforeSubmit">
+ <form method="POST" action="{{ route('admin.blog.store') }}" enctype="multipart/form-data" novalidate @submit="beforeSubmit">
  @csrf
 
  <div class="grid gap-8 xl:grid-cols-3">

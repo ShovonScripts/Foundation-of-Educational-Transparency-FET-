@@ -80,6 +80,7 @@ class BookController extends AdminController
     {
         try {
             $data = $request->validated();
+            $data = $this->resolveImageFields($request, $data, ['cover_image', 'og_image']);
             $data['author_id'] = Auth::id();
             $data['view_count'] = 0;
 
@@ -109,14 +110,7 @@ class BookController extends AdminController
     {
         try {
             $data = $request->validated();
-
-            if ($request->boolean('remove_cover_image') && $book->cover_image) {
-                $data['cover_image'] = null;
-            }
-
-            if ($request->boolean('remove_og_image') && $book->og_image) {
-                $data['og_image'] = null;
-            }
+            $data = $this->resolveImageFields($request, $data, ['cover_image', 'og_image'], $book);
 
             $book->update(collect($data)->except(['remove_cover_image', 'remove_og_image'])->toArray());
 

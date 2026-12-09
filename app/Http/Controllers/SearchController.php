@@ -90,7 +90,7 @@ class SearchController extends Controller
             'Pages' => [
                 'model' => Page::class,
                 'query' => fn ($q) => $q->where('status', 'published'),
-                'fields' => ['title', 'short_description', 'content'],
+                'fields' => ['title', 'content'],
                 'route' => null,
                 'param' => null,
                 'dateField' => 'published_at',

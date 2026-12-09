@@ -36,7 +36,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.news.store') }}" @submit="saving = true">
+ <form method="POST" action="{{ route('admin.news.store') }}" enctype="multipart/form-data" @submit="saving = true">
  @csrf
 
  <div class="grid gap-8 lg:grid-cols-12">

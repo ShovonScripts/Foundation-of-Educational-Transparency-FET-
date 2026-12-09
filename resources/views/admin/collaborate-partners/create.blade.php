@@ -30,7 +30,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.collaborate-partners.store') }}">
+ <form method="POST" action="{{ route('admin.collaborate-partners.store') }}" enctype="multipart/form-data">
  @csrf
 
  <div class="space-y-6">

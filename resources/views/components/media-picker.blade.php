@@ -5,10 +5,15 @@
  'removeField' => null,
 ])
 
+@php
+ $currentUrl = $currentImage ? (str_starts_with($currentImage, 'http') ? $currentImage : Storage::url($currentImage)) : '';
+@endphp
+
 <div
  x-data="mediaPicker({
  fieldName: '{{ $fieldName }}',
- currentImage: '{{ $currentImage ? Storage::url($currentImage) : '' }}',
+ currentImage: '{{ $currentUrl }}',
+ currentPath: '{{ $currentImage ?? '' }}',
  })"
  class="space-y-3"
 >
@@ -58,7 +63,7 @@
 
  {{-- Tab: Upload File --}}
  <div x-show="activeTab === 'upload' && !preview" x-cloak class="space-y-2">
- <input type="file" name="{{ $fieldName }}" accept="image/*"
+ <input type="file" name="{{ $fieldName }}" x-ref="fileInput" @change="handleFileSelect($event)" accept="image/*"
  class="block w-full text-base text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-fet/10 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-fet hover:file:bg-fet/20">
  <p class="text-xs text-gray-400">Upload an image from your computer.</p>
  </div>
@@ -81,7 +86,7 @@
  </div>
 
  {{-- Hidden input for the path --}}
- <input type="hidden" name="{{ $fieldName }}" :value="path">
+ <input type="hidden" name="{{ $fieldName }}" :value="path" :disabled="hasLocalFile">
 
  @if ($removeField)
  <input type="hidden" name="{{ $removeField }}" :value="removeRequested ? '1' : ''">
@@ -90,12 +95,16 @@
 
 @pushOnce('scripts')
 <script nonce="{{ $cspNonce }}">
-document.addEventListener('alpine:init', () => {
- Alpine.data('mediaPicker', (config) => ({
+(() => {
+ const registerMediaPicker = () => {
+ if (!window.Alpine || window.__fetMediaPickerRegistered) return;
+ window.__fetMediaPickerRegistered = true;
+ window.Alpine.data('mediaPicker', (config) => ({
  fieldName: config.fieldName,
- path: '',
+ path: config.currentPath || '',
  preview: config.currentImage || null,
  removeRequested: false,
+ hasLocalFile: false,
  activeTab: 'upload',
  linkUrl: '',
 
@@ -103,19 +112,35 @@ document.addEventListener('alpine:init', () => {
  this.activeTab = tab;
  },
 
+ handleFileSelect(event) {
+ const file = event.target.files?.[0];
+ if (!file) return;
+ this.hasLocalFile = true;
+ this.removeRequested = false;
+ this.path = '';
+ this.preview = URL.createObjectURL(file);
+ },
+
  applyLink() {
  if (!this.linkUrl) return;
+ if (this.$refs.fileInput) this.$refs.fileInput.value = '';
+ this.hasLocalFile = false;
  this.path = this.linkUrl;
  this.preview = this.linkUrl;
  this.removeRequested = false;
  },
 
  removeImage() {
+ if (this.$refs.fileInput) this.$refs.fileInput.value = '';
+ this.hasLocalFile = false;
  this.path = '';
  this.preview = null;
  this.removeRequested = true;
  },
  }));
-});
+ };
+ if (window.Alpine) registerMediaPicker();
+ document.addEventListener('alpine:init', registerMediaPicker);
+})();
 </script>
 @endPushOnce

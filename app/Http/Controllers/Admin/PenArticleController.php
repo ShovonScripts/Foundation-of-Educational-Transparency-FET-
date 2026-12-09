@@ -86,6 +86,7 @@ class PenArticleController extends AdminController
     {
         try {
             $data = $request->validated();
+            $data = $this->resolveImageFields($request, $data, ['featured_image', 'og_image']);
             $data['author_id'] = Auth::id();
             $data['view_count'] = 0;
 
@@ -115,14 +116,7 @@ class PenArticleController extends AdminController
     {
         try {
             $data = $request->validated();
-
-            if ($request->boolean('remove_featured_image') && $penArticle->featured_image) {
-                $data['featured_image'] = null;
-            }
-
-            if ($request->boolean('remove_og_image') && $penArticle->og_image) {
-                $data['og_image'] = null;
-            }
+            $data = $this->resolveImageFields($request, $data, ['featured_image', 'og_image'], $penArticle);
 
             $penArticle->update(collect($data)->except(['remove_featured_image', 'remove_og_image'])->toArray());
 

@@ -46,7 +46,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.news.update', $fetNews) }}" @submit="saving = true">
+ <form method="POST" action="{{ route('admin.news.update', $fetNews) }}" enctype="multipart/form-data" @submit="saving = true">
  @csrf
  @method('PUT')
 

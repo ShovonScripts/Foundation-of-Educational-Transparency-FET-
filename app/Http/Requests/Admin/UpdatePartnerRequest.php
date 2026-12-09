@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePartnerRequest extends FormRequest
 {
@@ -17,7 +18,7 @@ class UpdatePartnerRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'logo' => 'nullable|string|max:255',
+            'logo' => ['nullable', Rule::when($this->hasFile('logo'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'website_url' => 'nullable|url|max:255',
             'description' => 'nullable|string',
             'type' => 'nullable|in:sponsor,partner,collaborator,affiliate,media',

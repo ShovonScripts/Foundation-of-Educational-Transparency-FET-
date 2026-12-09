@@ -32,7 +32,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.partners.update', $partner) }}">
+ <form method="POST" action="{{ route('admin.partners.update', $partner) }}" enctype="multipart/form-data">
  @csrf
  @method('PUT')
 

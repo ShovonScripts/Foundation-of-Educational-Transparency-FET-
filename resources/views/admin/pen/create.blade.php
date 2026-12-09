@@ -36,7 +36,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.pen.store') }}" @submit="saving = true">
+ <form method="POST" action="{{ route('admin.pen.store') }}" enctype="multipart/form-data" @submit="saving = true">
  @csrf
 
  <div class="grid gap-6 lg:grid-cols-3">

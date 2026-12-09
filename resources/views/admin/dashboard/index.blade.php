@@ -309,8 +309,11 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" nonce="{{ $cspNonce }}"></script>
 <script nonce="{{ $cspNonce }}">
-document.addEventListener('alpine:init', () => {
- Alpine.data('dashboardCharts', () => ({
+(() => {
+ const registerDashboardCharts = () => {
+ if (!window.Alpine || window.__fetDashboardChartsRegistered) return;
+ window.__fetDashboardChartsRegistered = true;
+ window.Alpine.data('dashboardCharts', () => ({
  contentChart: null,
  distributionChart: null,
  selectedMetric: 'all',
@@ -321,13 +324,13 @@ document.addEventListener('alpine:init', () => {
  },
 
  chartColors: {
- Blog: '#10b981',
- Event: '#f97316',
- Book: '#3b82f6',
- Program: '#8b5cf6',
+ Blogs: '#10b981',
+ Events: '#f97316',
+ Books: '#3b82f6',
+ Programs: '#8b5cf6',
  News: '#06b6d4',
- Resource: '#f59e0b',
- Gallery: '#ec4899',
+ Resources: '#f59e0b',
+ 'Gallery Albums': '#ec4899',
  },
 
  initContentChart() {
@@ -465,6 +468,9 @@ document.addEventListener('alpine:init', () => {
  });
  },
  }));
-});
+ };
+ if (window.Alpine) registerDashboardCharts();
+ document.addEventListener('alpine:init', registerDashboardCharts);
+})();
 </script>
 @endpush

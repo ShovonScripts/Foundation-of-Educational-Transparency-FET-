@@ -40,7 +40,7 @@
  </div>
  @endif
 
- <form method="POST" action="{{ route('admin.books.update', $book) }}" @submit="saving = true">
+ <form method="POST" action="{{ route('admin.books.update', $book) }}" enctype="multipart/form-data" @submit="saving = true">
  @csrf
  @method('PUT')
  <div class="grid gap-8 lg:grid-cols-12">

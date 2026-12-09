@@ -6,6 +6,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\FetNews;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreFetNewsRequest extends FormRequest
 {
@@ -29,7 +30,7 @@ class StoreFetNewsRequest extends FormRequest
             'slug' => 'nullable|string|max:255|unique:fet_news,slug',
             'excerpt' => 'nullable|string|max:500',
             'content' => 'nullable|string|required_if:is_external,0',
-            'featured_image' => 'nullable|string|max:255',
+            'featured_image' => ['nullable', Rule::when($this->hasFile('featured_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'news_source' => 'nullable|string|max:255',
             'source_url' => 'nullable|url|max:500|required_if:is_external,1',
             'status' => 'required|in:draft,published,archived',
@@ -39,7 +40,7 @@ class StoreFetNewsRequest extends FormRequest
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'meta_keywords' => 'nullable|string|max:500',
-            'og_image' => 'nullable|string|max:255',
+            'og_image' => ['nullable', Rule::when($this->hasFile('og_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'canonical_url' => 'nullable|url|max:255',
         ];
     }

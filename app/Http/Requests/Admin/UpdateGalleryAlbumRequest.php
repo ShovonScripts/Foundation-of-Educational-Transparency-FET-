@@ -25,7 +25,7 @@ class UpdateGalleryAlbumRequest extends FormRequest
                 Rule::unique('gallery_albums', 'slug')->ignore($this->route('galleryAlbum')),
             ],
             'description' => 'nullable|string',
-            'cover_image' => 'nullable|string|max:255',
+            'cover_image' => ['nullable', Rule::when($this->hasFile('cover_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'status' => 'required|in:draft,published,archived',
             'featured' => 'boolean',
             'published_at' => 'nullable|date',

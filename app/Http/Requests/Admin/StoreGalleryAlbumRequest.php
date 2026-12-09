@@ -6,6 +6,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\GalleryAlbum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreGalleryAlbumRequest extends FormRequest
 {
@@ -20,7 +21,7 @@ class StoreGalleryAlbumRequest extends FormRequest
             'title' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:gallery_albums,slug',
             'description' => 'nullable|string',
-            'cover_image' => 'nullable|string|max:255',
+            'cover_image' => ['nullable', Rule::when($this->hasFile('cover_image'), ['file', 'image', 'max:4096'], ['string', 'max:500'])],
             'status' => 'required|in:draft,published,archived',
             'featured' => 'boolean',
             'published_at' => 'nullable|date',

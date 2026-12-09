@@ -14,7 +14,7 @@ class AdminUserSeeder extends Seeder
         $email = env('ADMIN_EMAIL', 'admin@fet.org.bd');
         $password = env('ADMIN_PASSWORD');
 
-        if (!is_string($password) || $password === '') {
+        if (! is_string($password) || $password === '') {
             throw new \RuntimeException('Set ADMIN_PASSWORD before running AdminUserSeeder.');
         }
 

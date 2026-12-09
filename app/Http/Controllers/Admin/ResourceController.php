@@ -85,6 +85,7 @@ class ResourceController extends AdminController
     {
         try {
             $data = $request->validated();
+            $data = $this->resolveImageFields($request, $data, ['thumbnail', 'og_image']);
             $data['author_id'] = Auth::id();
             $data['download_count'] = 0;
 
@@ -123,13 +124,7 @@ class ResourceController extends AdminController
                 $data['file_size'] = null;
             }
 
-            if ($request->boolean('remove_thumbnail') && $resource->thumbnail) {
-                $data['thumbnail'] = null;
-            }
-
-            if ($request->boolean('remove_og_image') && $resource->og_image) {
-                $data['og_image'] = null;
-            }
+            $data = $this->resolveImageFields($request, $data, ['thumbnail', 'og_image'], $resource);
 
             $this->resolveFileMetadata($data);
 

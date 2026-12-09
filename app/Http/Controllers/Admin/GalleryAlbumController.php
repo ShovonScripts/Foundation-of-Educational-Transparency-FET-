@@ -73,6 +73,7 @@ class GalleryAlbumController extends AdminController
     {
         try {
             $data = $request->validated();
+            $data = $this->resolveImageFields($request, $data, ['cover_image']);
             $data['author_id'] = Auth::id();
 
             $album = GalleryAlbum::create(collect($data)->except(['gallery_images', 'gallery_captions', 'gallery_alt_texts'])->toArray());
@@ -110,10 +111,7 @@ class GalleryAlbumController extends AdminController
     {
         try {
             $data = $request->validated();
-
-            if ($request->boolean('remove_cover_image') && $galleryAlbum->cover_image) {
-                $data['cover_image'] = null;
-            }
+            $data = $this->resolveImageFields($request, $data, ['cover_image'], $galleryAlbum);
 
             $galleryAlbum->update(collect($data)->except(['gallery_images', 'gallery_captions', 'gallery_alt_texts', 'remove_cover_image'])->toArray());
 
