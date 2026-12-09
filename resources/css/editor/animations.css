@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════════════════
+   ║  FET CMS — CUSTOM RICH TEXT EDITOR
+   ║  animations.css — Animation & Transition Styles
+   ╚═══════════════════════════════════════════════════════════ */
+
+/* ── Toolbar Transitions ──────────────────────────── */
+.fet-toolbar {
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fet-toolbar.is-hidden {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* ── Floating Toolbar ─────────────────────────────── */
+.fet-floating-toolbar {
+  transition: opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+              left 0.05s ease,
+              top 0.05s ease;
+}
+
+/* ── Button Ripple Effect ─────────────────────────── */
+.fet-toolbar-btn .fet-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(46, 125, 50, 0.2);
+  transform: scale(0);
+  animation: fet-ripple-effect 0.5s ease-out;
+  pointer-events: none;
+}
+
+@keyframes fet-ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ── Fullscreen Transition ────────────────────────── */
+.fet-editor-container {
+  transition: border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fet-editor-container.is-fullscreen {
+  transition: border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Toolbar Dropdown Animation ───────────────────── */
+.fet-toolbar-dropdown {
+  transform-origin: top left;
+  animation: fet-dropdown-in 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fet-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Color Picker Animation ───────────────────────── */
+.fet-color-picker-popover {
+  transform-origin: top left;
+}
+
+/* ── Modal Overlay ────────────────────────────────── */
+.fet-editor-modal-overlay {
+  animation: fet-modal-overlay-in 0.2s ease;
+}
+
+@keyframes fet-modal-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fet-editor-modal-panel {
+  animation: fet-modal-panel-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fet-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Autosave Toast ───────────────────────────────── */
+.fet-editor-autosave-toast {
+  animation: fet-toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fet-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Source Mode Toggle ───────────────────────────── */
+.fet-editor-source-wrapper {
+  transition: opacity 0.2s ease;
+}
+
+.fet-editor-source-textarea {
+  transition: border-color 0.2s ease;
+}
+
+/* ── Reduced Motion ───────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .fet-editor-container,
+  .fet-toolbar,
+  .fet-floating-toolbar,
+  .fet-toolbar-dropdown,
+  .fet-color-picker-popover,
+  .fet-editor-modal-overlay,
+  .fet-editor-modal-panel,
+  .fet-editor-autosave-toast {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fet-toolbar.is-hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fet-toolbar-btn .fet-ripple {
+    display: none;
+  }
+}

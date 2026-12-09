@@ -1,0 +1,382 @@
+/* ═══════════════════════════════════════════════════════════
+   ║  FET CMS — CUSTOM RICH TEXT EDITOR
+   ║  blocks.css — Block Element Styles
+   ╚═══════════════════════════════════════════════════════════ */
+
+/* ── Blockquote ───────────────────────────────────── */
+.fet-editor-content blockquote {
+  position: relative;
+  margin: 1.25em 0;
+  padding: 0.75em 1em 0.75em 1.5em;
+  border-left: 3px solid var(--editor-blockquote-border);
+  background: var(--editor-blockquote-bg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
+  color: var(--editor-text-secondary);
+  line-height: 1.7;
+}
+
+.fet-editor-content blockquote p {
+  margin-bottom: 0.5em;
+}
+
+.fet-editor-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.fet-editor-content blockquote cite {
+  display: block;
+  margin-top: 0.5em;
+  font-style: normal;
+  font-size: 0.875em;
+  color: var(--editor-text-muted);
+}
+
+.fet-editor-content blockquote cite::before {
+  content: '\2014\00a0';
+}
+
+/* ── Callout ───────────────────────────────────────── */
+.fet-editor-content .fet-callout {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1em 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--editor-callout-border);
+  background: var(--editor-callout-bg);
+  line-height: 1.6;
+}
+
+.fet-editor-content .fet-callout-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15em;
+  color: var(--editor-callout-icon);
+}
+
+.fet-editor-content .fet-callout-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.fet-editor-content .fet-callout-content p {
+  margin-bottom: 0.25em;
+}
+
+.fet-editor-content .fet-callout-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Notice Boxes ─────────────────────────────────── */
+.fet-editor-content .fet-notice {
+  margin: 1em 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border-left: 4px solid;
+  line-height: 1.6;
+}
+
+.fet-editor-content .fet-notice-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.375rem;
+}
+
+.fet-editor-content .fet-notice p {
+  margin-bottom: 0.25em;
+}
+
+.fet-editor-content .fet-notice p:last-child {
+  margin-bottom: 0;
+}
+
+.fet-editor-content .fet-notice.info {
+  background: #EFF6FF;
+  border-color: #3B82F6;
+  color: #1E40AF;
+}
+
+.fet-editor-content .fet-notice.info .fet-notice-title {
+  color: #2563EB;
+}
+
+.fet-editor-content .fet-notice.warning {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+.fet-editor-content .fet-notice.warning .fet-notice-title {
+  color: #D97706;
+}
+
+.fet-editor-content .fet-notice.success {
+  background: #F0FDF4;
+  border-color: #22C55E;
+  color: #166534;
+}
+
+.fet-editor-content .fet-notice.success .fet-notice-title {
+  color: #16A34A;
+}
+
+.fet-editor-content .fet-notice.error {
+  background: #FEF2F2;
+  border-color: #EF4444;
+  color: #991B1B;
+}
+
+.fet-editor-content .fet-notice.error .fet-notice-title {
+  color: #DC2626;
+}
+
+/* ── Code Block ────────────────────────────────────── */
+.fet-editor-content pre {
+  position: relative;
+  margin: 1.25em 0;
+  padding: 1.25em 1.5em;
+  border-radius: var(--radius-lg);
+  background: #1F2937;
+  color: #F3F4F6;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  tab-size: 2;
+}
+
+.fet-editor-content pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.fet-editor-content pre .fet-code-lang {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Horizontal Divider ────────────────────────────── */
+.fet-editor-content hr {
+  margin: 2em auto;
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--editor-hr-color), transparent);
+  cursor: pointer;
+  position: relative;
+}
+
+.fet-editor-content hr::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--editor-bg);
+  border: 1px solid var(--editor-border);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.fet-editor-content hr:hover::before {
+  opacity: 1;
+}
+
+/* ── Lists ─────────────────────────────────────────── */
+.fet-editor-content ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 0.5em 0 0.75em;
+}
+
+.fet-editor-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 0.5em 0 0.75em;
+}
+
+.fet-editor-content li {
+  margin-bottom: 0.25em;
+  line-height: 1.7;
+}
+
+.fet-editor-content li::marker {
+  color: var(--editor-accent);
+}
+
+.fet-editor-content ul ul,
+.fet-editor-content ol ol,
+.fet-editor-content ul ol,
+.fet-editor-content ol ul {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+/* ── Checklist ─────────────────────────────────────── */
+.fet-editor-content ul[data-checklist] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.fet-editor-content ul[data-checklist] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-left: 0;
+}
+
+.fet-editor-content ul[data-checklist] li::before {
+  content: '';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.25em;
+  border: 2px solid var(--editor-border-dark);
+  border-radius: 0.25rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fet-editor-content ul[data-checklist] li[data-checked]::before {
+  background: var(--editor-accent);
+  border-color: var(--editor-accent);
+  content: '';
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ── Alignment ─────────────────────────────────────── */
+.fet-editor-content [data-align="left"] {
+  text-align: left;
+}
+
+.fet-editor-content [data-align="center"] {
+  text-align: center;
+}
+
+.fet-editor-content [data-align="right"] {
+  text-align: right;
+}
+
+.fet-editor-content [data-align="justify"] {
+  text-align: justify;
+}
+
+/* ── Images ────────────────────────────────────────── */
+.fet-editor-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin: 1.25em auto;
+  display: block;
+  box-shadow: var(--editor-shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.fet-editor-content img:hover {
+  box-shadow: var(--editor-shadow-elevated);
+}
+
+.fet-editor-content img[data-align="left"] {
+  margin-left: 0;
+  margin-right: 1.5em;
+  float: left;
+  max-width: 50%;
+}
+
+.fet-editor-content img[data-align="right"] {
+  margin-right: 0;
+  margin-left: 1.5em;
+  float: right;
+  max-width: 50%;
+}
+
+.fet-editor-content img[data-align="center"] {
+  margin-left: auto;
+  margin-right: auto;
+  float: none;
+}
+
+.fet-editor-content img.is-selected {
+  box-shadow: 0 0 0 3px var(--editor-accent), var(--editor-shadow-elevated);
+}
+
+/* ── Figure / Caption ─────────────────────────────── */
+.fet-editor-content figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.fet-editor-content figure img {
+  margin: 0 auto;
+}
+
+.fet-editor-content figcaption {
+  margin-top: 0.5em;
+  font-size: 0.875rem;
+  color: var(--editor-text-muted);
+  text-align: center;
+}
+
+/* ── Video Embeds ──────────────────────────────────── */
+.fet-editor-content .fet-video-embed {
+  position: relative;
+  margin: 1.25em 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.fet-editor-content .fet-video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ── Links ─────────────────────────────────────────── */
+.fet-editor-content a {
+  color: var(--editor-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(46, 125, 50, 0.3);
+  transition: text-decoration-color 0.2s ease;
+  cursor: text;
+}
+
+.fet-editor-content a:hover {
+  text-decoration-color: var(--editor-accent);
+}
+
+.fet-editor-content a.is-selected {
+  background: rgba(46, 125, 50, 0.1);
+  border-radius: 0.125rem;
+}
+
+/* ── Text Colors ───────────────────────────────────── */
+/* Applied via JS inline styles for dynamic color/background */
